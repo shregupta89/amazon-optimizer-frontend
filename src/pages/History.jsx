@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ListingSection } from '@/components/ListingDisplay';
 import { getHistory } from '@/services/api';
 import { Loader2, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -109,43 +110,23 @@ export default function History() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div>
                         <h3 className="font-semibold text-sm mb-3 text-slate-700">Original</h3>
-                        <div className="space-y-3">
-                          <div>
-                            <p className="text-xs font-medium text-slate-500 mb-1">Title</p>
-                            <p className="text-sm">{item.title}</p>
-                          </div>
-                          <div>
-                            <p className="text-xs font-medium text-slate-500 mb-1">Bullets</p>
-                            <p className="text-sm whitespace-pre-line text-slate-600">{item.bullets}</p>
-                          </div>
-                          <div>
-                            <p className="text-xs font-medium text-slate-500 mb-1">Description</p>
-                            <p className="text-sm text-slate-600">{item.description}</p>
-                          </div>
-                        </div>
+                        <ListingSection
+                          title={item.title}
+                          bullets={item.bullets}
+                          description={item.description}
+                        />
                       </div>
 
                       {item.optimized && (
                         <div className="bg-green-50 p-4 rounded-lg">
                           <h3 className="font-semibold text-sm mb-3 text-green-700">Optimized</h3>
-                          <div className="space-y-3">
-                            <div>
-                              <p className="text-xs font-medium text-slate-500 mb-1">Title</p>
-                              <p className="text-sm font-medium text-green-900">{item.optimized.title}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-medium text-slate-500 mb-1">Bullets</p>
-                              <p className="text-sm font-medium text-green-900 whitespace-pre-line">{item.optimized.bullets}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-medium text-slate-500 mb-1">Description</p>
-                              <p className="text-sm font-medium text-green-900">{item.optimized.description}</p>
-                            </div>
-                            <div>
-                              <p className="text-xs font-medium text-slate-500 mb-1">Keywords</p>
-                              <p className="text-sm font-medium text-green-900">{item.optimized.keywords}</p>
-                            </div>
-                          </div>
+                          <ListingSection
+                            title={item.optimized.title}
+                            bullets={item.optimized.bullets}
+                            description={item.optimized.description}
+                            keywords={item.optimized.keywords}
+                            isOptimized={true}
+                          />
                         </div>
                       )}
                     </div>

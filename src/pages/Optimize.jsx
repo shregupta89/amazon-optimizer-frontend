@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ListingSection } from '@/components/ListingDisplay';
 import { optimizeProduct } from '@/services/api';
 import { Loader2 } from 'lucide-react';
 
@@ -72,19 +73,12 @@ export default function Optimize() {
               <CardHeader>
                 <CardTitle className="text-lg">Original Listing</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Title</h3>
-                  <p className="text-sm">{result.original.title}</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Bullet Points</h3>
-                  <div className="text-sm whitespace-pre-line">{result.original.bullets}</div>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Description</h3>
-                  <p className="text-sm">{result.original.description}</p>
-                </div>
+              <CardContent>
+                <ListingSection
+                  title={result.original.title}
+                  bullets={result.original.bullets}
+                  description={result.original.description}
+                />
               </CardContent>
             </Card>
 
@@ -92,23 +86,14 @@ export default function Optimize() {
               <CardHeader>
                 <CardTitle className="text-lg text-green-700">Optimized Listing</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Title</h3>
-                  <p className="text-sm font-medium text-green-900">{result.optimized.title}</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Bullet Points</h3>
-                  <div className="text-sm font-medium text-green-900 whitespace-pre-line">{result.optimized.bullets}</div>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Description</h3>
-                  <p className="text-sm font-medium text-green-900">{result.optimized.description}</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-sm text-slate-500 mb-2">Suggested Keywords</h3>
-                  <p className="text-sm font-medium text-green-900">{result.optimized.keywords}</p>
-                </div>
+              <CardContent>
+                <ListingSection
+                  title={result.optimized.title}
+                  bullets={result.optimized.bullets}
+                  description={result.optimized.description}
+                  keywords={result.optimized.keywords}
+                  isOptimized={true}
+                />
               </CardContent>
             </Card>
           </div>
