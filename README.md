@@ -22,7 +22,7 @@ cp .env.example .env
 
 Edit `.env` file:
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=http://localhost:5001/api
 ```
 
 Change the URL if your backend runs on a different address.
@@ -73,7 +73,7 @@ npm run preview
 
 | Variable        | Description                    | Default                      |
 |-----------------|--------------------------------|------------------------------|
-| VITE_API_URL    | Backend API URL                | http://localhost:5000/api    |
+| VITE_API_URL    | Backend API URL                | http://localhost:5001/api    |
 
 ## Project Structure
 
